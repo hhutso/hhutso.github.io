@@ -42,6 +42,15 @@
   --image: url("assets/invertedEagle.png");
 }
 
+/* Capstone page uses the spiderman pictures */
+.capstone {
+  --image: url("assets/spiderman.png");
+}
+
+[data-theme="night"] .capstone {
+  --image: url("assets/invertedSpiderman.png");
+}
+
 body {
   margin: 0;
   padding: 2rem 1.5rem;
@@ -59,6 +68,20 @@ body {
     background-attachment: scroll;
     /* The image is square, so it is as tall as the page is wide */
     padding-bottom: 100vw;
+  }
+
+  /* Spiderman is taller than wide (1248×1442), so it needs 1442 / 1248 ≈ 116% of the width */
+  .capstone {
+    padding-bottom: 116vw;
+  }
+
+  /* csm and worm are wider than tall, so they need less: 1042 / 1440 and 1946 / 2140 */
+  .interests {
+    padding-bottom: 73vw;
+  }
+
+  .projects {
+    padding-bottom: 91vw;
   }
 }
 
@@ -166,4 +189,10 @@ nav button {
 footer {
   margin-top: 3rem;
   color: var(--dim);
+}
+
+/* Hidden link to the game: looks exactly like the text around it */
+.secret {
+  color: inherit;
+  text-decoration: none;
 }

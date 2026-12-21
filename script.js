@@ -1,18 +1,26 @@
 const root = document.documentElement;
 const button = document.getElementById("theme");
+const icon = document.querySelector('link[rel="icon"]');
 
 // The button shows the theme you would switch to
 function updateLabel() {
   button.textContent = root.dataset.theme === "day" ? "night" : "day";
 }
 
+// Tab icon matches the theme (yuji.png is the dark one)
+function updateIcon() {
+  icon.href = root.dataset.theme === "day" ? "assets/invertedYuji.png" : "assets/yuji.png";
+}
+
 button.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "day" ? "night" : "day";
   localStorage.setItem("theme", root.dataset.theme);
   updateLabel();
+  updateIcon();
 });
 
 updateLabel();
+updateIcon();
 
 // GitHub contributions for the last six months, one square per day.
 // Only runs on pages that have the grid (the home page).

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>capstone · hailey hudson</title>
+  <!-- Runs before the page draws so it never flashes the wrong theme -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/invertedYuji.png">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="capstone">
+  <header>
+    <h1><a href="index.html">hailey hudson</a></h1>
+    <nav>
+      <a href="projects.html">projects</a>
+      <a href="interests.html">interests</a>
+      <a href="https://github.com/hhutso" target="_blank">github</a>
+      <a href="https://www.linkedin.com/" target="_blank">linkedin</a>
+      <a href="resume.html">cv</a>
+      <a href="mailto:you@example.com">email</a>
+      <button id="theme" type="button">night</button>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>capstone project name</h2>
+      <p>one or two sentences on what the project is and who it's for.</p>
+      <p>the problem it solves, or why you wanted to build it.</p>
+      <p>how it was made: team size, how long it took, how you worked together.</p>
+      <p><a href="#" class="hl" target="_blank">code</a></p>
+    </section>
+
+    <section>
+      <h2>feature one</h2>
+      <p>what this feature does and why it matters.</p>
+    </section>
+
+    <section>
+      <h2>feature two</h2>
+      <p>what this feature does and why it matters.</p>
+    </section>
+
+    <section>
+      <h2>stack</h2>
+      <p>language · framework · database · other tools</p>
+    </section>
+
+    <section>
+      <h2>team</h2>
+      <ul>
+        <li><span class="hl">your name</span> what you worked on</li>
+        <li><span class="hl">teammate one</span> what they worked on</li>
+        <li><span class="hl">teammate two</span> what they worked on</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">back to top</a></p>
+    <p><em>i will permit it to pass over me and through me.</em></p>
+  </footer>
+</body>
+</html>
