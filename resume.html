@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>resume · your name</title>
+  <!-- Runs before the page draws so it never flashes the wrong theme -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="resume">
+  <header>
+    <h1><a href="index.html">your name</a></h1>
+    <nav>
+      <a href="projects.html">projects</a>
+      <a href="interests.html">interests</a>
+      <a href="https://github.com/hhutso" target="_blank">github</a>
+      <a href="https://www.linkedin.com/" target="_blank">linkedin</a>
+      <a href="resume.html">resume</a>
+      <a href="mailto:you@example.com">email</a>
+      <button id="theme" type="button">night</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- "download" makes the browser save the file instead of opening it -->
+    <p><a href="resume.pdf" download>download pdf</a></p>
+
+    <section>
+      <h2>education</h2>
+      <ul>
+        <li><span class="hl">your school</span> degree and major, expected graduation year</li>
+        <li>relevant courses: course one, course two, course three</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>experience</h2>
+      <ul>
+        <li><span class="hl">job title</span> company, start – end. one line about what you did</li>
+        <li><span class="hl">job title</span> company, start – end. one line about what you did</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>skills</h2>
+      <ul>
+        <li>languages: html, css, javascript</li>
+        <li>tools: tool one, tool two</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>projects</h2>
+      <ul>
+        <li><span class="hl">project one</span> one line summary. <a href="projects.html">more</a></li>
+        <li><span class="hl">project two</span> one line summary. <a href="projects.html">more</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">back to top</a></p>
+    <p><em>a short quote or tagline</em></p>
+  </footer>
+</body>
+</html>

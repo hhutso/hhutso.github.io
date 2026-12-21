@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>interests · your name</title>
+  <!-- Runs before the page draws so it never flashes the wrong theme -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="interests">
+  <header>
+    <h1><a href="index.html">your name</a></h1>
+    <nav>
+      <a href="projects.html">projects</a>
+      <a href="interests.html">interests</a>
+      <a href="https://github.com/hhutso" target="_blank">github</a>
+      <a href="https://www.linkedin.com/" target="_blank">linkedin</a>
+      <a href="resume.html">resume</a>
+      <a href="mailto:you@example.com">email</a>
+      <button id="theme" type="button">night</button>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>music</h2>
+      <ul>
+        <li><span class="hl">artist one</span> a favorite album or song</li>
+        <li><span class="hl">artist two</span> a favorite album or song</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>books</h2>
+      <ul>
+        <li><span class="hl">book one</span> author, and why you liked it</li>
+        <li><span class="hl">book two</span> author, and why you liked it</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>shows &amp; anime</h2>
+      <ul>
+        <li><span class="hl">show one</span> a short note</li>
+        <li><span class="hl">show two</span> a short note</li>
+      </ul>
+    </section>
+
+    <section id="movie" hidden>
+      <h2>last watched</h2>
+      <ul>
+        <li><a id="movie-link" class="hl"></a> <span id="movie-info"></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>hobbies</h2>
+      <ul>
+        <li>a hobby you enjoy</li>
+        <li>another hobby you enjoy</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">back to top</a></p>
+    <p><em>a short quote or tagline</em></p>
+  </footer>
+</body>
+</html>

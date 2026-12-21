@@ -1,1 +1,65 @@
-<!--HELLOO-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>your name</title>
+  <!-- Runs before the page draws so it never flashes the wrong theme -->
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <h1>your name</h1>
+    <nav>
+      <a href="projects.html">projects</a>
+      <a href="interests.html">interests</a>
+      <a href="https://github.com/hhutso" target="_blank">github</a>
+      <a href="https://www.linkedin.com/" target="_blank">linkedin</a>
+      <a href="resume.html">resume</a>
+      <a href="mailto:you@example.com">email</a>
+      <button id="theme" type="button">night</button>
+    </nav>
+    <!-- Hidden until script.js loads the data -->
+    <p id="watched" hidden>▶ last watched — <a id="watched-link"></a></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>about</h2>
+      <ul>
+        <li>student studying <span class="hl">your major</span> at your school</li>
+        <li>interested in placeholder topic one and placeholder topic two</li>
+        <li>outside of class: a hobby you enjoy</li>
+        <li>now: working on <a href="#">this portfolio</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>things i've done</h2>
+      <ul>
+        <li><span class="hl">project one</span> short description of what you built</li>
+        <li><span class="hl">project two</span> short description of what you built</li>
+        <li>an award, club, or event you were part of</li>
+      </ul>
+    </section>
+
+    <!-- Hidden until script.js loads the data -->
+    <section id="contrib" hidden>
+      <h2>github</h2>
+      <div class="contrib"></div>
+      <p id="contrib-total"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">back to top</a></p>
+    <p><em>a short quote or tagline</em></p>
+  </footer>
+</body>
+</html>
