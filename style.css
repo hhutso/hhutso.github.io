@@ -140,6 +140,84 @@ nav a:hover, nav button:hover {
   color: var(--bg);
 }
 
+/* Project status, e.g. [archived]: same brackets as .hl, in the accent color */
+.status { color: var(--accent); }
+.status::before { content: "["; color: var(--dim); }
+.status::after { content: "]"; color: var(--dim); }
+
+/* Projects list: each entry has a picture on top, so no dash and more space between */
+.cards li {
+  margin-bottom: 2rem;
+}
+
+.cards li::before {
+  content: none;
+}
+
+/* Picture spot above each project. Works on the placeholder <div> and on a real <img> */
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  max-width: 100%; /* shrinks on screens narrower than 260px */
+  aspect-ratio: 16 / 9;
+  object-fit: cover; /* crops a real image to the box instead of stretching it */
+  box-sizing: border-box; /* border stays inside the width */
+  border: 1px dashed var(--dim);
+  color: var(--dim);
+  margin-bottom: 0.5rem;
+}
+
+/* Real pictures get a solid border instead of the dashed placeholder one */
+img.media {
+  border-style: solid;
+}
+
+/* "site last updated" in the home footer: accent star and smaller text so it doesn't look like the key hint */
+#updated {
+  font-size: 0.85em;
+}
+
+#updated::before {
+  content: "✦ ";
+  color: var(--accent);
+}
+
+/* Command bar (made in script.js): stuck to the bottom of the screen */
+#cmd {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 1.5rem;
+  background: var(--bg);
+  border-top: 1px solid var(--dim);
+}
+
+#cmd label, #cmd-out {
+  color: var(--dim);
+}
+
+#cmd-out {
+  margin: 0 0 0.25rem;
+}
+
+/* No empty gap above the input when there's no reply */
+#cmd-out:empty {
+  display: none;
+}
+
+/* Input looks like plain text on the line */
+#cmd input {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: none;
+  outline: none;
+  width: 90%;
+}
+
 /* "last watched" line under the nav on the home page */
 #watched {
   color: var(--dim);
@@ -189,6 +267,12 @@ nav button {
 footer {
   margin-top: 3rem;
   color: var(--dim);
+}
+
+/* Litany line in each footer (the only <em> on the pages): a bit bigger and darker than the rest of the footer */
+footer em {
+  font-size: 1.1em;
+  color: var(--ink);
 }
 
 /* Hidden link to the game: looks exactly like the text around it */
