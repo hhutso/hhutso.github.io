@@ -129,9 +129,32 @@ if (updated) {
     .catch(() => {}); // If the API fails, the line just stays hidden
 }
 
-// Last movie watched on Letterboxd. Letterboxd blocks browser requests,
+// My top 2 Spotify songs of about the last 4 weeks (interests page).
+// The Spotify keys live in my "spotify" Cloudflare Worker as secrets; it only sends back names, artists and links.
+const songs = document.getElementById("songs");
+
+if (songs) {
+  fetch("https://spotify.hhutso.workers.dev")
+    .then((res) => res.json())
+    .then((data) => {
+      data.forEach((song) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.className = "hl";
+        link.href = song.url;
+        link.target = "_blank";
+        link.textContent = song.name;
+        item.append(link, ` ${song.artist}`);
+        songs.querySelector("ul").append(item);
+      });
+      songs.hidden = false;
+    })
+    .catch(() => {}); // If the worker fails (or isn't set up yet), the section just stays hidden
+}
+
+// Recent movies watched on Letterboxd. Letterboxd blocks browser requests,
 // so this goes through my Cloudflare Worker, which adds the missing header.
-// Shown as a line under the nav (home) or a section (interests).
+// Shown as one line under the nav (home) or a list of the last 3 (interests).
 const movie = document.getElementById("movie");
 const watched = document.getElementById("watched");
 
@@ -141,26 +164,43 @@ if (movie || watched) {
     .then((text) => {
       // The feed is XML, so turn it into a document we can search like HTML
       const feed = new DOMParser().parseFromString(text, "application/xml");
-      const item = feed.querySelector("item"); // newest entry comes first
-      const title = item.getElementsByTagName("letterboxd:filmTitle")[0].textContent;
-      const year = item.getElementsByTagName("letterboxd:filmYear")[0].textContent;
-      // The star rating is at the end of <title>, e.g. "Dune, 2021 - ★★★★½" (missing if unrated)
-      const match = item.querySelector("title").textContent.match(/[★½]+$/);
-      const stars = match ? match[0] : "";
-      const url = item.querySelector("link").textContent;
+      // [...] turns the list of entries into an array so filter/slice/map work.
+      // Newest comes first. Entries that aren't films (like lists) have no film title, so skip them.
+      const films = [...feed.querySelectorAll("item")]
+        .filter((item) => item.getElementsByTagName("letterboxd:filmTitle")[0])
+        .slice(0, 3)
+        .map((item) => {
+          // The star rating is at the end of <title>, e.g. "Dune, 2021 - ★★★★½" (missing if unrated)
+          const match = item.querySelector("title").textContent.match(/[★½]+$/);
+          return {
+            title: item.getElementsByTagName("letterboxd:filmTitle")[0].textContent,
+            year: item.getElementsByTagName("letterboxd:filmYear")[0].textContent,
+            stars: match ? match[0] : "",
+            url: item.querySelector("link").textContent,
+          };
+        });
+
+      if (films.length === 0) return; // no films in the feed: keep everything hidden
 
       if (movie) {
-        const link = document.getElementById("movie-link");
-        link.textContent = title;
-        link.href = url;
-        document.getElementById("movie-info").textContent = `${year} ${stars}`;
+        films.forEach((film) => {
+          const line = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "hl";
+          link.href = film.url;
+          link.target = "_blank";
+          link.textContent = film.title;
+          line.append(link, ` ${film.year} ${film.stars}`);
+          movie.querySelector("ul").append(line);
+        });
         movie.hidden = false;
       }
 
       if (watched) {
+        const film = films[0];
         const link = document.getElementById("watched-link");
-        link.textContent = `${title} · ${year} ${stars}`;
-        link.href = url;
+        link.textContent = `${film.title} · ${film.year} ${film.stars}`;
+        link.href = film.url;
         watched.hidden = false;
       }
     })
