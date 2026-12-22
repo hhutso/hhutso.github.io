@@ -175,13 +175,19 @@ nav a:hover, nav button:hover {
   text-decoration: underline;
 }
 
+/* Role and stack lines under a project: smaller and dimmer than what it does */
+.meta {
+  font-size: 0.85em;
+  color: var(--dim);
+}
+
 /* Picture spot above each project. Works on the placeholder <div> and on a real <img> */
 .media {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 260px;
-  max-width: 100%; /* shrinks on screens narrower than 260px */
+  width: 360px;
+  max-width: 100%; /* shrinks on screens narrower than 360px */
   aspect-ratio: 16 / 9;
   object-fit: cover; /* crops a real image to the box instead of stretching it */
   box-sizing: border-box; /* border stays inside the width */
@@ -193,6 +199,12 @@ nav a:hover, nav button:hover {
 /* Real pictures get a solid border instead of the dashed placeholder one */
 img.media {
   border-style: solid;
+}
+
+/* Tall phone recordings: narrower, and keep their own shape so nothing is cropped */
+.phone {
+  width: 200px;
+  aspect-ratio: auto;
 }
 
 /* "site last updated" in the home footer: accent star and smaller text so it doesn't look like the key hint */
