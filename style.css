@@ -115,10 +115,23 @@ a {
   color: var(--accent);
 }
 
+/* Links that look like plain text until hovered (or reached with the Tab key) */
+.quiet:not(:hover):not(:focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* Dash bullets instead of dots */
 ul {
   list-style: none;
   padding: 0;
+}
+
+/* Hanging indent: push all lines in by 2 characters, then pull the first line
+   back so the "- " sits in that gap (1ch = one character in a monospace font) */
+li {
+  padding-left: 2ch;
+  text-indent: -2ch;
 }
 
 li::before {
@@ -147,11 +160,19 @@ nav a:hover, nav button:hover {
 
 /* Projects list: each entry has a picture on top, so no dash and more space between */
 .cards li {
+  padding-left: 0;
+  text-indent: 0;
   margin-bottom: 2rem;
 }
 
 .cards li::before {
   content: none;
+}
+
+/* :target = the element whose id is in the URL (projects.html#storyweave),
+   so a project's name is underlined when you arrive from a link to it */
+.cards :target .hl {
+  text-decoration: underline;
 }
 
 /* Picture spot above each project. Works on the placeholder <div> and on a real <img> */
@@ -242,15 +263,15 @@ nav button {
 /* Contribution grid: 7 rows (days), filled column by column (weeks) */
 .contrib {
   display: grid;
-  grid-template-rows: repeat(7, 8px);
+  grid-template-rows: repeat(7, auto);
   grid-auto-flow: column;
-  grid-auto-columns: 8px;
+  grid-auto-columns: minmax(0, 12px); /* up to 12px wide, shrinks to fit phones */
   gap: 2px;
-  overflow-x: auto;
 }
 
 /* Squares use the theme's accent color; busier days are more opaque */
 .contrib span {
+  aspect-ratio: 1; /* height always matches width, so they stay square */
   background: var(--accent);
   opacity: 0.12;
 }
