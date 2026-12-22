@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>capstone · hailey hudson</title>
+  <title>storyweave · hailey hudson</title>
   <!-- Runs before the page draws so it never flashes the wrong theme -->
   <script>
     document.documentElement.dataset.theme =
@@ -30,34 +30,52 @@
 
   <main>
     <section>
-      <h2>capstone project name</h2>
-      <p>one or two sentences on what the project is and who it's for.</p>
-      <p>the problem it solves, or why you wanted to build it.</p>
-      <p>how it was made: team size, how long it took, how you worked together.</p>
-      <p><a href="#" class="hl" target="_blank">code</a></p>
+      <h2>storyweave</h2>
+      <img class="media" src="assets/storyweave/StoryWeave.png" alt="storyweave title screen: read a story made just for you">
+      <p>StoryWeave is a reading app for early readers in grades 1–3. A child reads a short story out loud, one line at a time. 
+        Speech recognition scores each word, and the word turns mint if the child read it well or coral if they struggled. 
+        The app records which phonics patterns the child has mastered and which still need work. 
+        When the story ends, it writes a new one using mostly patterns the child already knows plus a few new "stretch" patterns, so every story fits where that child is. 
+        Caregivers get a dashboard that explains in plain language what their child is working on, shows weekly progress and suggests words to practice at home. </p>
+      <p><span class="hl">how it was made</span>: built as a team of three for one-semester senior project course, over four two-week sprints (september to november 2026).</p>
+      <p><span class="hl"><a href="https://github.com/Mikecoal23/Story-Weave" class="quiet" target="_blank">code</a></scan></p>
     </section>
 
     <section>
-      <h2>feature one</h2>
-      <p>what this feature does and why it matters.</p>
+      <h2>read-aloud scoring</h2>
+      <img class="media" src="assets/storyweave/AudioScoring.gif" alt="a sentence read out loud, then each word turning mint or coral">
+      <p>the child reads each line into the mic, and every word turns mint (read well) or coral (needs practice). scoring uses azure speech pronunciation assessment.</p>
     </section>
 
     <section>
-      <h2>feature two</h2>
-      <p>what this feature does and why it matters.</p>
+      <h2>ai story generation with guardrails</h2>
+      <img class="media" src="assets/storyweave/StoryGeneration.gif" alt="pressing start, a new story loading, then its first sentence">
+      <p>claude writes each story, and every word is checked against an approved early-reader vocabulary of 846 words. if a draft fails the check, the app retries, and if all retries fail it uses a pre-written story, so the child never sees an error.</p>
+    </section>
+
+    <section>
+      <h2>character/theme background generation</h2>
+      <img class="media" src="assets/storyweave/ThemeGeneration.gif" alt="picking a child who likes space, then a story with a rocket and a space background">
+      <p>background of the reading user interface is tailored to each story that is generated.</p>
+    </section>
+
+    <section>
+      <h2>parent dashboard</h2>
+      <img class="media" src="assets/storyweave/ParentDash.gif" alt="parent dashboard showing a child's week, phonics progress and words to practice at home">
+      <p>shows weekly progress, the patterns the child is working on in plain language, and words to practice at home.</p>
     </section>
 
     <section>
       <h2>stack</h2>
-      <p>language · framework · database · other tools</p>
+      <p>react · typescript · fastapi · postgresql · azure speech · claude haiku 4.5</p>
     </section>
 
     <section>
       <h2>team</h2>
       <ul>
-        <li><span class="hl">your name</span> what you worked on</li>
-        <li><span class="hl">teammate one</span> what they worked on</li>
-        <li><span class="hl">teammate two</span> what they worked on</li>
+        <li><span class="hl"><a class="quiet" href="https://github.com/hhutso" target="_blank">hailey</a></span> user interface, end-to-end connection, login logic, and character/theme generation</li>
+        <li><span class="hl">michael</span> backend scaffold, schema, azure scoring, neon setup, dictionary, pins</li>
+        <li><span class="hl">shokhina</span> planning, vocabulary, story generation + validator, difficulty engine</li>
       </ul>
     </section>
   </main>
