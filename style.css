@@ -263,8 +263,8 @@ nav {
   gap: 0.75rem;
 }
 
-/* Make the button look like the links */
-nav button {
+/* Make the buttons look like the links (main button = the beat maker) */
+nav button, main button {
   font: inherit;
   background: none;
   border: none;
@@ -306,6 +306,27 @@ footer {
 footer em {
   font-size: 1.1em;
   color: var(--ink);
+}
+
+/* Beat maker on the game page */
+#beat {
+  white-space: pre; /* keeps the spaces in "[ ]" and after the row names, so everything lines up */
+}
+
+#beat button {
+  color: inherit;
+  padding: 0.25rem 0;
+}
+
+#tempo {
+  accent-color: var(--accent); /* colors the browser's own slider */
+  vertical-align: middle;
+}
+
+/* The column that is playing right now */
+#beat .now {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /* Hidden link to the game: looks exactly like the text around it */

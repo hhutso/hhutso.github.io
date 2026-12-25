@@ -206,3 +206,104 @@ if (movie || watched) {
     })
     .catch(() => {}); // If the worker fails, the section just stays hidden
 }
+
+// Beat maker (secret game page): a grid of on/off boxes that plays in a loop.
+// The sounds are made by the browser's Web Audio API, so there are no sound files.
+const beat = document.getElementById("beat");
+
+if (beat) {
+  const playButton = document.getElementById("play");
+  const tempo = document.getElementById("tempo");
+  let audio; // made on the first play click, because browsers block sound before a click
+  let timer = null; // null = stopped
+  let step = 0; // which column plays next
+
+  // Volume that starts at `volume` and fades out over `seconds`, so each sound is a short hit
+  function fade(volume, seconds) {
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(volume, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + seconds);
+    gain.connect(audio.destination); // destination = the speakers
+    return gain;
+  }
+
+  // One note that slides from one pitch to another (in Hz)
+  function tone(shape, from, to, volume, seconds) {
+    const osc = audio.createOscillator();
+    osc.type = shape;
+    osc.frequency.setValueAtTime(from, audio.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(to, audio.currentTime + seconds);
+    osc.connect(fade(volume, seconds));
+    osc.start();
+    osc.stop(audio.currentTime + seconds);
+  }
+
+  // Random numbers sound like static; a very short burst sounds like a hi-hat
+  function noise(volume, seconds) {
+    const buffer = audio.createBuffer(1, audio.sampleRate * seconds, audio.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.connect(fade(volume, seconds));
+    source.start();
+  }
+
+  // x = on when the page loads
+  const rows = [
+    { name: "kick", pattern: "x...x...", sound: () => tone("sine", 150, 40, 0.8, 0.2) },
+    // A snare is a short drum note with a rattle, so it plays two sounds at once
+    { name: "snare", pattern: "..x...x.", sound: () => { tone("triangle", 220, 120, 0.3, 0.1); noise(0.3, 0.15); } },
+    { name: "hat", pattern: "..x...x.", sound: () => noise(0.2, 0.05) },
+    { name: "bass", pattern: "x..x..x.", sound: () => tone("sawtooth", 110, 110, 0.2, 0.25) },
+  ];
+
+  function setBox(box, on) {
+    box.textContent = on ? "[x]" : "[ ]";
+    box.setAttribute("aria-pressed", on); // tells screen readers if it's on
+  }
+
+  rows.forEach((row) => {
+    const line = document.createElement("div");
+    line.textContent = row.name.padEnd(6); // same width for every name, so the boxes line up
+    row.boxes = [...row.pattern].map((mark, i) => {
+      const box = document.createElement("button");
+      box.type = "button";
+      box.setAttribute("aria-label", `${row.name} ${i + 1}`);
+      setBox(box, mark === "x");
+      box.addEventListener("click", () => setBox(box, box.textContent === "[ ]"));
+      line.append(box);
+      return box;
+    });
+    beat.append(line);
+  });
+
+  // Highlight one column and play every sound that is on in it, then move to the next
+  function playStep() {
+    rows.forEach((row) => {
+      row.boxes.forEach((box, i) => box.classList.toggle("now", i === step));
+      if (row.boxes[step].textContent === "[x]") row.sound();
+    });
+    step = (step + 1) % 8; // after the last column, go back to 0
+    // Each step sets the timer for the next one, so moving the slider changes the speed right away.
+    // A minute is 60000 ms and each beat is 2 boxes, so one box lasts 30000 / bpm
+    timer = setTimeout(playStep, 30000 / tempo.value);
+  }
+
+  tempo.addEventListener("input", () => {
+    document.getElementById("bpm").textContent = tempo.value;
+  });
+
+  playButton.addEventListener("click", () => {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+      step = 0;
+      beat.querySelectorAll(".now").forEach((box) => box.classList.remove("now"));
+    } else {
+      audio = audio || new AudioContext();
+      playStep();
+    }
+    playButton.textContent = timer ? "stop" : "play";
+  });
+}

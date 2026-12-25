@@ -33,7 +33,12 @@
   <main>
     <section>
       <h2>you found it</h2>
-      <p>a small game is coming here soon.</p>
+      <p>make a beat. click the boxes to turn sounds on and off.</p>
+      <!-- script.js fills this with one row of boxes per sound -->
+      <div id="beat"></div>
+      <!-- autocomplete="off" so a refresh puts the slider back to 136, matching the number shown -->
+      <p><label>tempo <input id="tempo" type="range" min="60" max="200" value="136" autocomplete="off"></label> <span id="bpm">136</span> bpm</p>
+      <p><button id="play" class="hl" type="button">play</button></p>
     </section>
   </main>
 
