@@ -51,6 +51,15 @@
   --image: url("assets/invertedSpiderman.png");
 }
 
+/* Game page uses the gojo pictures */
+.game {
+  --image: url("assets/gojo.png");
+}
+
+[data-theme="night"] .game {
+  --image: url("assets/invertedGojo.png");
+}
+
 body {
   margin: 0;
   padding: 2rem 1.5rem;
@@ -73,6 +82,12 @@ body {
   /* Spiderman is taller than wide (1248×1442), so it needs 1442 / 1248 ≈ 116% of the width */
   .capstone {
     padding-bottom: 116vw;
+  }
+
+  /* Gojo is tall (1472×2158), so shrink it to 70% width: 70 × 2158 / 1472 ≈ 103 */
+  .game {
+    background-size: 70% auto;
+    padding-bottom: 103vw;
   }
 
   /* csm and worm are wider than tall, so they need less: 1042 / 1440 and 1946 / 2140 */
